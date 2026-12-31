@@ -1,6 +1,6 @@
-# Meeting Signal Monitor
+# Meeting Signal Monitor (Lie Detector)
 
-**Local-first desktop application & reusable Python signal-analysis engine for real-time cognitive-load, autonomic arousal, and script-reading / AI-assist pattern monitoring.**
+**Local-first desktop application & reusable Python signal-analysis engine for real-time cognitive-load, autonomic arousal, and script-reading / AI-assist pattern monitoring (that means it detected likely evidence of lying).**
 
 [![Download](https://img.shields.io/badge/Download-10B981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jacobbeasley/meeting-signal-monitor/releases)
 [![CI](https://github.com/jacobbeasley/meeting-signal-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/jacobbeasley/meeting-signal-monitor/actions/workflows/ci.yml)
