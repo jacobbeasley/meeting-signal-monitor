@@ -1,0 +1,116 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meeting-signal-monitor"
+version = "3.0.0"
+description = "Local-first desktop application and reusable signal-analysis engine for cognitive-load, arousal, and script-reading pattern monitoring."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Jacob Beasley" }]
+keywords = [
+    "bayesian",
+    "signal-detection",
+    "cognitive-load",
+    "affective-computing",
+    "mediapipe",
+    "pyqt6",
+    "speech-analysis",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "ruptures>=1.1.9",
+    "mss>=9.0",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12",
+    "opencv-contrib-python>=4.9",
+    "mediapipe>=0.10.14",
+    "onnxruntime>=1.17",
+    "av>=12.0",
+    "pyaudiowpatch>=0.2.12.6; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+desktop = [
+    "PyQt6>=6.6",
+    "pyqtgraph>=0.13.7",
+    "pynput>=1.7.7",
+]
+voice-dsp = [
+    "opensmile>=2.5",
+    "praat-parselmouth>=0.4.3",
+]
+whisper = [
+    "faster-whisper>=1.0.3",
+]
+gpu = [
+    "nvidia-cublas-cu12>=12.4,<12.9",
+    "nvidia-cudnn-cu12>=9.1,<9.10",
+]
+offline-ai = [
+    "faster-whisper>=1.0.3",
+    "pyannote.audio>=3.1",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-qt>=4.4",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+packaging = [
+    "pyinstaller>=6.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/jacobbeasley/meeting-signal-monitor"
+Repository = "https://github.com/jacobbeasley/meeting-signal-monitor"
+Issues = "https://github.com/jacobbeasley/meeting-signal-monitor/issues"
+Changelog = "https://github.com/jacobbeasley/meeting-signal-monitor/blob/main/CHANGELOG.md"
+
+[project.scripts]
+msm-engine = "msm_engine.cli:main"
+msm-desktop = "msm_ui.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/msm_engine", "src/msm_ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+qt_api = "pyqt6"
+markers = [
+    "slow: opt-in integration benchmarks requiring large external datasets (e.g. MSM_RUN_RLT=1)",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"

@@ -1,0 +1,44 @@
+[app]
+mode = "interview_chain"                # general_strict | general_probe | interview_chain | script_read
+save_debug_av = false                   # MUST remain false unless --save-debug CLI flag is set
+fps_target = 30
+video_max_width = 640
+audio_sample_rate = 16000
+audio_ring_seconds = 3.0
+audio_hop_ms = 250
+audio_backend = "auto"                  # auto | wasapi_loopback | sounddevice
+global_hotkeys_enabled = true           # Toggleable in Settings; never binds bare Space globally
+
+[quality_gates]
+min_face_confidence = 0.55
+max_abs_yaw_deg = 70.0                  # MediaPipe degrades past ~80 deg
+max_abs_pitch_deg = 55.0
+vad_speech_prob = 0.50
+min_voiced_frames = 5
+min_calibration_samples_lw = 12         # Fall back to identity R if fewer complete baseline rows
+
+[bayesian]
+default_prior_deception = 0.25          # 0.05 general meeting; 0.25 interview probe chain
+default_prior_script = 0.30             # Adjustable per hiring channel
+target_lr_probe = 1.5                   # tau = 33.3% when pi = 0.25; 7.3% when pi = 0.05
+moderate_signal_threshold = 0.60        # Tier 1 (Amber): "Follow-Up Probe Suggested"
+strong_signal_threshold = 0.75          # Tier 2 (Orange): "Strong Elevated Signal" (low FP)
+uncertainty_llr_margin = 0.40           # |LLR| < margin -> "Uncertain / Insufficient Signal"
+script_coupling_lambda = 0.0            # Decoupled by default; combine via P(D U R)
+hysteresis_windows = 3                  # Consecutive elevated windows before alert
+refractory_cooldown_s = 12.0            # Suppress duplicate pop alerts inside cooldown
+bh_fdr_q = 0.05                         # Offline multiple-comparison control
+
+[script_detector]
+sweep_band_hz_min = 0.20                # Typical line-return cadence during reading
+sweep_band_hz_max = 0.60
+rt_uniformity_min_turns = 3
+keyclick_band_hz_min = 2000
+keyclick_band_hz_max = 8000
+
+[storage]
+db_path = "data/db/sessions.sqlite"
+export_dir = "data/exports"
+debug_dir = "data/debug_captures"
+profiles_dir = "config/profiles"
+flush_interval_s = 1.0
