@@ -2,6 +2,10 @@
 
 **Local-first desktop application & reusable Python signal-analysis engine for real-time cognitive-load, autonomic arousal, and script-reading / AI-assist pattern monitoring.**
 
+[![Download](https://img.shields.io/badge/Download-10B981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jacobbeasley/meeting-signal-monitor/releases)
+[![CI](https://github.com/jacobbeasley/meeting-signal-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/jacobbeasley/meeting-signal-monitor/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-06B6D4.svg?style=flat)](LICENSE)
+
 > **Scientific Guardrail:** This software is **not** a lie detector and does **not** determine veracity. Meta-analytic evidence establishes that no known behavioral or contactless physiological cue reliably separates lies from truths in isolation (DePaulo et al., 2003; Bond & DePaulo, 2006; Hartwig & Bond, 2011; Luke, 2019). Meeting Signal Monitor measures *within-speaker statistical deviations* in cognitive load, turn-boundary latency, self-regulatory freeze, and oral-reading cadence to help interviewers decide when to ask calm, unscripted follow-up questions.
 
 ![Meeting Signal Monitor — Live Monitor View](docs/images/live_monitor.png)
